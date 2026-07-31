@@ -1,0 +1,27 @@
+[Unit]
+Description=WiEvac Raspberry Pi local controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wievac
+Group=wievac
+EnvironmentFile=/etc/wievac-pi/wievac.env
+WorkingDirectory=/opt/wievac-pi
+ExecStart=/opt/wievac-pi/.venv/bin/wievac-pi --config /etc/wievac-pi/wievac.yaml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/wievac-pi
+
+[Install]
+WantedBy=multi-user.target

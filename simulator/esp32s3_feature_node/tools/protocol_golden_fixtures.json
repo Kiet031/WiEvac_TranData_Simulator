@@ -1,0 +1,50 @@
+{
+  "contract": "FEATURE V2/SYN2 deterministic coherence fixture",
+  "inputs": {
+    "feature_flags": 8,
+    "node_id": 7,
+    "encoding": 2,
+    "zone_id": 12,
+    "sample_count": 1,
+    "sequence": 9,
+    "timestamp_ms": 305419896,
+    "boot_id": 2864434397,
+    "body_policy": "fixed",
+    "synthetic_seed": 270544960,
+    "profile": 1,
+    "state": 3,
+    "source_targets": {"delta_amp": 1, "std_dev": 2, "sad_value": -0.5}
+  },
+  "fixtures": [
+    {
+      "body_length": 150,
+      "total_length": 182,
+      "synthetic_value_count": 55,
+      "trailer_count": 0,
+      "summary": {"delta_amp": 0.864013671875, "std_dev": 0.5071247220039368, "sad_value": 0.6406159400939941, "noise_scale": 0.87890625},
+      "crc32": "0x0d5c7e56",
+      "sha256": "ff74dcbf83b37222a870a3d47b8156fa70f6ad407d652e8c3a9f12c050124d42",
+      "hex": "5746563202010820b60007020c0001000900000078563412ddccbbaa567e5c0d53594e320201010396003700403020107856341200305d3fedd2013f68ff233f0000613f010000000effb2059dfb6d063dfc12025ffadf0172fa770070ff66031c06bffeb1ff0105e7054004ff0184033600bc00c4007efb3e04ebff3405b0062ff9c5042cfd00072df98afb9afe8cfb3904b7fabffbd2f9b3001904befd79fa6101c5037ffb65fe18fcb501a605e6001b01a8036d01"
+    },
+    {
+      "body_length": 175,
+      "total_length": 207,
+      "synthetic_value_count": 67,
+      "trailer_count": 1,
+      "summary": {"delta_amp": 0.864013671875, "std_dev": 0.4853382706642151, "sad_value": 0.6359567642211914, "noise_scale": 0.87890625},
+      "crc32": "0x915c2d1d",
+      "sha256": "bca00e3cb26a3765847213528fc5b33bd02df9129aed32c584e27fde455957f3",
+      "hex": "5746563202010820cf0007020c0001000900000078563412ddccbbaa1d2d5c9153594e3202010103af004300403020107856341200305d3f427ef83e10ce223f0000613f010100000effb2059dfb6d063dfc12025ffadf0172fa770070ff66031c06bffeb1ff0105e7054004ff0184033600bc00c4007efb3e04ebff3405b0062ff9c5042cfd00072df98afb9afe8cfb3904b7fabffbd2f9b3001904befd79fa6101c5037ffb65fe18fcb501a605e6001b01a8036d0138fcaa057cfc4e02970093fc2704fffd240203ff5801070161"
+    },
+    {
+      "body_length": 200,
+      "total_length": 232,
+      "synthetic_value_count": 80,
+      "trailer_count": 0,
+      "summary": {"delta_amp": 0.867431640625, "std_dev": 0.4881085157394409, "sad_value": 0.6416757106781006, "noise_scale": 0.87890625},
+      "crc32": "0x09e93594",
+      "sha256": "922943c01afbd3d5496a0e80082130026a7f1d918aa149fb2477b9378fcf267b",
+      "hex": "5746563202010820e80007020c0001000900000078563412ddccbbaa9435e90953594e3202010103c8005000403020107856341200105e3f5ce9f93edc44243f0000613f010000000effb2059dfb6d063dfc12025ffadf0172fa770070ff66031c06bffeb1ff0105e7054004ff0184033600bc00c4007efb3e04ebff3405b0062ff9c5042cfd00072df98afb9afe8cfb3904b7fabffbd2f9b3001904befd79fa6101c5037ffb65fe18fcb501a605e6001b01a8036d0138fcaa057cfc4e02970093fc2704fffd240203ff580107018e0579fcf8fd94fb44053cffd4026c001ff985fea7fa3702cefb"
+    }
+  ]
+}

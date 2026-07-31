@@ -1,0 +1,54 @@
+# ESP-IDF generated/local configuration and build products
+build/
+build_*/
+managed_components/
+sdkconfig
+sdkconfig.old
+sdkconfig.s3.local
+sdkconfig.*.old
+sdkconfig.*.bak
+sdkconfig.*.local
+sdkconfig.*.local.*
+!sdkconfig.defaults
+
+# Local controller secrets/configuration; examples remain tracked.
+wievac.local.yaml
+wievac.*.local.yaml
+*.env
+.env.*
+!*.env.example
+!wievac.example.yaml
+
+# Controller runtime data, logs, and Python test/build products
+*.db
+*.db-*
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite3
+*.sqlite3-*
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+*.egg-info/
+
+# Editor/OS-local files. Source, examples, documents, and deployment files
+# remain tracked so another machine can clone and run the project.
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crash dumps and temporary capture files, never source fixtures.
+core
+core.*
+*.pcap
+*.pcapng

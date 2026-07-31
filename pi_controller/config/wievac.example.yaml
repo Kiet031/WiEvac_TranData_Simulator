@@ -1,0 +1,65 @@
+network:
+  wifi_ssid: WiEvac_Pi5
+  pi_ipv4: 10.42.0.1
+  feature_bind: 0.0.0.0
+  feature_port: 8888
+  telemetry_bind: 0.0.0.0
+  telemetry_port: 8890
+  control_port: 8889
+  web_bind: 0.0.0.0
+  web_port: 8000
+  allowed_subnets: ["10.42.0.0/24"]
+  enforce_ingress_subnet: true
+  discovery_broadcast: 10.42.0.255
+  receive_buffer_bytes: 1048576
+security:
+  control_hmac_key_env: WIEVAC_CONTROL_HMAC_KEY
+  session_secret_env: WIEVAC_SESSION_SECRET
+  require_control_hmac: true
+  unsafe_allow_crc_only_control: false
+runtime:
+  mode: OBSERVE_ONLY
+  ingress_queue_size: 1024
+  storage_queue_size: 4096
+  snapshot_hz: 3
+  stale_seconds: 5
+  offline_seconds: 20
+  pending_retention_seconds: 60
+  orphan_ttl_ms: 1500
+  orphan_capacity: 256
+  recent_series_points: 300
+  websocket_queue_size: 2
+storage:
+  sqlite_path: /var/lib/wievac-pi/wievac.sqlite3
+  retention_days: 14
+orchestration:
+  grant_duration_ms: 3000
+  control_ack_timeout_ms: 500
+  control_retry_count: 2
+  control_concurrency: 8
+  alert_timeout_seconds: 30
+  grant_max_packets: 1000
+  grant_max_bytes: 232000
+  critical_min_rate_x100: 200
+  pressure_dwell_seconds: 3
+  pressure_exit_dwell_seconds: 6
+  pressure_moderate_pps: 400
+  pressure_high_pps: 800
+  pressure_critical_pps: 1200
+  pressure_moderate_bps: 120000
+  pressure_high_bps: 240000
+  pressure_critical_bps: 360000
+  pressure_moderate_lag_ms: 20
+  pressure_high_lag_ms: 50
+  pressure_critical_lag_ms: 100
+  pressure_high_parser_error_ratio: 0.02
+  pressure_critical_parser_error_ratio: 0.10
+  pressure_high_queue_ratio: 0.70
+  pressure_critical_queue_ratio: 0.90
+  pressure_high_storage_queue_ratio: 0.75
+  pressure_critical_storage_queue_ratio: 0.90
+  pressure_high_web_drop_count: 10
+  pressure_critical_web_drop_count: 100
+  discovery_slot_count: 16
+  discovery_slot_ms: 20
+  discovery_guard_ms: 10

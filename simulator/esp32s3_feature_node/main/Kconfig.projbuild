@@ -1,0 +1,397 @@
+menu "WiEvac ESP32-S3 feature-node simulator"
+
+config WIEVAC_SIM_WIFI_SSID
+    string "Wi-Fi STA SSID"
+    default ""
+
+config WIEVAC_SIM_WIFI_PASSWORD
+    string "Wi-Fi STA password"
+    default ""
+
+config WIEVAC_SIM_PI_IPV4
+    string "Pi IPv4 address"
+    default "10.42.0.1"
+
+config WIEVAC_SIM_NODE_ID
+    int "Logical node ID"
+    range 0 254
+    default 1
+
+config WIEVAC_SIM_ZONE_ID
+    int "Zone ID"
+    range 0 65535
+    default 1
+
+config WIEVAC_SIM_DEVICE_LABEL
+    string "Device label"
+    default "wievac-sim"
+
+config WIEVAC_SIM_FEATURE_PORT
+    int "Feature uplink UDP port"
+    range 1 65535
+    default 8888
+
+config WIEVAC_SIM_CONTROL_PORT
+    int "Control listen UDP port"
+    range 1 65535
+    default 8889
+
+config WIEVAC_SIM_TELEMETRY_PORT
+    int "Telemetry uplink UDP port"
+    range 1 65535
+    default 8890
+
+choice WIEVAC_SIM_FEATURE_WIRE_MODE
+    prompt "FEATURE uplink wire mode"
+    default WIEVAC_SIM_FEATURE_WIRE_V2
+    help
+        V2 is the simulator default. V1 remains only for an existing 17-byte
+        receiver or legacy test and must not be dual-sent during benchmarks.
+    config WIEVAC_SIM_FEATURE_WIRE_V1_LEGACY
+        bool "FEATURE_V1_LEGACY (17-byte <BfffI>)"
+    config WIEVAC_SIM_FEATURE_WIRE_V2
+        bool "FEATURE_V2_150_200 (182..232-byte UDP payload)"
+endchoice
+
+config WIEVAC_SIM_FEATURE_BODY_MIN_SIZE
+    int
+    default 150
+
+config WIEVAC_SIM_FEATURE_BODY_MAX_SIZE
+    int
+    default 200
+
+config WIEVAC_SIM_FEATURE_BODY_DEFAULT_SIZE
+    int "FEATURE V2 simulator body default size"
+    range 150 200
+    default 175
+
+choice WIEVAC_SIM_FEATURE_BODY_SIZE_PATTERN
+    prompt "FEATURE V2 body size pattern"
+    default WIEVAC_SIM_FEATURE_BODY_SIZE_PATTERN_FIXED
+    config WIEVAC_SIM_FEATURE_BODY_SIZE_PATTERN_FIXED
+        bool "FIXED"
+    config WIEVAC_SIM_FEATURE_BODY_SIZE_PATTERN_SEEDED_RANDOM
+        bool "SEEDED_RANDOM"
+    config WIEVAC_SIM_FEATURE_BODY_SIZE_PATTERN_SCENARIO_DEPENDENT
+        bool "SCENARIO_DEPENDENT"
+endchoice
+
+choice WIEVAC_SIM_CONTROL_MODE_CHOICE
+    prompt "Default control mode"
+    default WIEVAC_SIM_MODE_HYBRID
+    config WIEVAC_SIM_MODE_AUTONOMOUS
+        bool "AUTONOMOUS"
+    config WIEVAC_SIM_MODE_PI_CONTROLLED
+        bool "PI_CONTROLLED"
+    config WIEVAC_SIM_MODE_HYBRID
+        bool "HYBRID"
+endchoice
+
+config WIEVAC_SIM_CONTROL_MODE
+    int
+    default 0 if WIEVAC_SIM_MODE_AUTONOMOUS
+    default 1 if WIEVAC_SIM_MODE_PI_CONTROLLED
+    default 2 if WIEVAC_SIM_MODE_HYBRID
+
+config WIEVAC_SIM_DEFAULT_PROFILE
+    int "Default profile (0..8)"
+    range 0 8
+    default 0
+
+config WIEVAC_SIM_SCENARIO_SEED
+    int "Deterministic scenario seed"
+    range 1 2147483647
+    default 305419896
+
+config WIEVAC_SIM_BASELINE_DELTA_MILLI
+    int "Baseline delta x1000"
+    range 0 100000
+    default 120
+
+config WIEVAC_SIM_BASELINE_STD_MILLI
+    int "Baseline std x1000"
+    range 0 100000
+    default 30
+
+config WIEVAC_SIM_BASELINE_SAD_MILLI
+    int "Baseline SAD x1000"
+    range 0 100000
+    default 25
+
+config WIEVAC_SIM_MAX_DELTA_MILLI
+    int "Maximum delta x1000"
+    range 1 100000
+    default 5000
+
+config WIEVAC_SIM_MAX_STD_MILLI
+    int "Maximum std x1000"
+    range 1 100000
+    default 5000
+
+config WIEVAC_SIM_MAX_SAD_MILLI
+    int "Maximum SAD x1000"
+    range 1 100000
+    default 5000
+
+config WIEVAC_SIM_NOISE_MILLI
+    int "Default bounded noise x1000"
+    range 0 10000
+    default 15
+
+config WIEVAC_SIM_RAMP_MS
+    int "Default profile ramp duration (ms)"
+    range 0 3600000
+    default 5000
+
+config WIEVAC_SIM_PROFILE_WARMUP_MS
+    int "Default profile warm-up (ms)"
+    range 0 3600000
+    default 3000
+
+config WIEVAC_SIM_PROFILE_START_DELAY_MS
+    int "Default profile start delay (ms)"
+    range 0 3600000
+    default 0
+
+config WIEVAC_SIM_PROFILE_HOLD_MS
+    int "Default profile hold duration (ms)"
+    range 0 3600000
+    default 30000
+
+config WIEVAC_SIM_PROFILE_RAMP_DOWN_MS
+    int "Default profile ramp-down duration (ms)"
+    range 0 3600000
+    default 5000
+
+config WIEVAC_SIM_PROFILE_DURATION_MS
+    int "Explicit active duration before ramp-down (0 uses ramp-up + hold)"
+    range 0 3600000
+    default 0
+
+config WIEVAC_SIM_ZONE_SPREAD_DELAY_MS
+    int "ZONE_SPREAD start delay (ms)"
+    range 0 3600000
+    default 15000
+
+config WIEVAC_SIM_RATE_WARMUP_HZ
+    int "WARMUP feature rate"
+    range 1 100
+    default 1
+
+config WIEVAC_SIM_RATE_NORMAL_HZ
+    int "NORMAL feature rate"
+    range 1 100
+    default 1
+
+config WIEVAC_SIM_RATE_WATCH_HZ
+    int "WATCH feature rate"
+    range 1 100
+    default 5
+
+config WIEVAC_SIM_RATE_EMERGENCY_HZ
+    int "EMERGENCY feature rate"
+    range 1 100
+    default 10
+
+config WIEVAC_SIM_RATE_RECOVERY_HZ
+    int "RECOVERY feature rate"
+    range 1 100
+    default 2
+
+config WIEVAC_SIM_ALLOW_STRESS_RATE_OVER_10HZ
+    bool "Allow UART/control stress rates over 10 Hz (lab only)"
+    default n
+
+config WIEVAC_SIM_HEALTH_COMPACT_HZ
+    int "Compact HEALTH rate"
+    range 1 10
+    default 1
+
+config WIEVAC_SIM_HEALTH_EXTENDED_SEC
+    int "Periodic extended HEALTH interval (0 disables periodic)"
+    range 0 3600
+    default 30
+
+config WIEVAC_SIM_FEATURE_QUEUE_LEN
+    int "Latest-wins feature queue length"
+    range 1 4
+    default 1
+
+config WIEVAC_SIM_P0_QUEUE_LEN
+    int "Bounded ACK/ERROR queue length"
+    range 1 16
+    default 4
+
+config WIEVAC_SIM_TELEMETRY_QUEUE_LEN
+    int "Per-type coalescing telemetry queue length"
+    range 1 4
+    default 1
+
+config WIEVAC_SIM_FEATURE_TTL_WARMUP_MS
+    int "WARMUP feature TTL (ms)"
+    range 50 60000
+    default 1500
+
+config WIEVAC_SIM_FEATURE_TTL_NORMAL_MS
+    int "NORMAL feature TTL (ms)"
+    range 50 60000
+    default 1500
+
+config WIEVAC_SIM_FEATURE_TTL_WATCH_MS
+    int "WATCH feature TTL (ms)"
+    range 50 60000
+    default 350
+
+config WIEVAC_SIM_FEATURE_TTL_EMERG_MS
+    int "EMERGENCY feature TTL (ms)"
+    range 50 60000
+    default 180
+
+config WIEVAC_SIM_FEATURE_TTL_RECOV_MS
+    int "RECOVERY feature TTL (ms)"
+    range 50 60000
+    default 750
+
+config WIEVAC_SIM_FEATURE_SEND_TIMEOUT_MS
+    int "Bounded UDP send timeout (ms)"
+    range 1 100
+    default 10
+
+config WIEVAC_SIM_LOW_PRIORITY_GUARD_MS
+    int "Guard before next feature deadline (ms)"
+    range 0 100
+    default 10
+
+config WIEVAC_SIM_MAX_P0_BURST
+    int "Maximum ACK/ERROR burst before feature recheck"
+    range 1 4
+    default 1
+
+config WIEVAC_SIM_LOW_LATENCY_ALWAYS_ON
+    bool "Use WIFI_PS_NONE in every state (lab latency mode)"
+    default n
+
+config WIEVAC_SIM_DISABLE_PS_IN_WATCH
+    bool "Use WIFI_PS_NONE in WATCH"
+    default y
+
+config WIEVAC_SIM_DISABLE_PS_IN_EMERGENCY
+    bool "Use WIFI_PS_NONE in EMERGENCY"
+    default y
+
+config WIEVAC_SIM_RECOVERY_PS_GRACE_MS
+    int "WIFI_PS_NONE grace after entering RECOVERY (ms)"
+    range 0 3600000
+    default 5000
+
+config WIEVAC_SIM_CONTROLLER_LEASE_MS
+    int "Default controller lease (ms)"
+    range 1000 3600000
+    default 15000
+
+config WIEVAC_SIM_EMERGENCY_REQUIRES_GRANT
+    bool "Require grant for EMERGENCY feature plane"
+    default y
+
+config WIEVAC_SIM_BOOTSTRAP_MAX_PACKETS
+    int "Bounded emergency bootstrap packet quota"
+    range 1 4
+    default 2
+    help
+        Per boot/emergency epoch. Alert retries and repeated commands do not
+        replenish this quota.
+
+config WIEVAC_SIM_BOOTSTRAP_WINDOW_MS
+    int "Emergency bootstrap window (ms)"
+    range 100 2000
+    default 300
+
+config WIEVAC_SIM_BOOTSTRAP_RATE_CAP_X100
+    int "Emergency bootstrap rate cap x100 Hz"
+    range 100 1000
+    default 1000
+
+config WIEVAC_SIM_GRANT_V1_COMPATIBILITY
+    bool "Map legacy GRANT V1 to conservative V2 byte budget (lab only)"
+    default y
+    help
+        In V2 mode, a V1 packet quota maps to max_packets * 232 bytes. Disable
+        in deployment builds to reject GRANT V1 as unsupported.
+
+config WIEVAC_SIM_ALERT_SUMMARY_ENABLE
+    bool "Enable 48-byte ALERT_SUMMARY telemetry"
+    default y
+
+config WIEVAC_SIM_ALERT_MIN_INTERVAL_MS
+    int "Minimum interval between ALERT_SUMMARY attempts (ms)"
+    range 10 60000
+    default 1000
+
+config WIEVAC_SIM_ALERT_RETRY_MAX
+    int "Maximum ALERT_SUMMARY retries"
+    range 0 10
+    default 3
+
+config WIEVAC_SIM_ALERT_SLOT_COUNT
+    int "ALERT_SUMMARY hash backoff slots"
+    range 1 1024
+    default 16
+
+config WIEVAC_SIM_ALERT_SLOT_DURATION_MS
+    int "ALERT_SUMMARY hash slot duration (ms)"
+    range 1 10000
+    default 20
+
+config WIEVAC_SIM_ALERT_JITTER_MAX_MS
+    int "ALERT_SUMMARY bounded jitter (ms)"
+    range 0 10000
+    default 10
+
+config WIEVAC_SIM_ALLOW_LEGACY_0XFF
+    bool "Allow unauthenticated legacy 0xFF reset (lab only)"
+    default n
+
+config WIEVAC_SIM_ALLOW_UNSIGNED_LAB_CONTROL
+    bool "Allow CRC-only control in explicit lab build"
+    default n
+    help
+        Simulator-only compatibility mode. Disable for authenticated control.
+
+config WIEVAC_SIM_CONTROL_HMAC_KEY
+    string "Control HMAC key (empty means no signed control)"
+    default ""
+    help
+        Provision per lab/build; never commit a production key.
+
+config WIEVAC_SIM_FAULT_LOSS_PERCENT
+    int "Default application drop percent"
+    range 0 100
+    default 0
+
+config WIEVAC_SIM_FAULT_DUP_PERCENT
+    int "Default application duplicate percent"
+    range 0 100
+    default 0
+
+config WIEVAC_SIM_FAULT_REORDER_PERCENT
+    int "Default application reorder percent"
+    range 0 100
+    default 0
+
+config WIEVAC_SIM_FAULT_BURST_LENGTH
+    int "Default burst-loss length"
+    range 0 64
+    default 0
+
+config WIEVAC_SIM_FAULT_JITTER_MIN_MS
+    int "Default minimum application jitter (ms)"
+    range 0 10000
+    default 0
+
+config WIEVAC_SIM_FAULT_JITTER_MAX_MS
+    int "Default maximum application jitter (ms)"
+    range 0 10000
+    default 0
+
+endmenu
