@@ -52,3 +52,11 @@ core
 core.*
 *.pcap
 *.pcapng
+
+# Internal prompts and long-form working notes are not required to build or
+# operate the S3 simulator and Pi controller from a clone.
+HUONG_DAN_VAN_HANH_HE_THONG.md
+LogicProject.md
+simulator/esp32s3_feature_node/HUONG_DAN_VAN_HANH_DAY_DU.md
+WiEvac_Codex_Prompt_*.md
+WiEvac_Hardware_Simulator_Plan.md
